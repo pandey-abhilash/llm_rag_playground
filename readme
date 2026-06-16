@@ -1,0 +1,64 @@
+# LLM RAG Playground
+
+A lightweight, local Retrieval-Augmented Generation (RAG) pipeline built with Python 3.11, LangChain, and ChromaDB. This playground chunks, embeds, and stores text documents locally using open-source Hugging Face embedding models, completely bypassing the need for expensive API keys.
+
+---
+
+## Features
+- **100% Free & Local Embeddings**: Uses Hugging Face's `all-MiniLM-L6-v2` via `sentence-transformers` (runs entirely offline on CPU).
+- **Auto-Directory Management**: Automatically creates the input document directory if missing.
+- **Robust Character Text Splitting**: Efficiently segments raw text for optimal vector mapping.
+- **Persistent Vector Store**: Saves your vector database locally to disk using ChromaDB.
+
+---
+
+## Prerequisites
+Before setting up the project, make sure you have the following installed on your system:
+- **Windows 11** (or compatible OS)
+- **Python 3.11.x** (Ensure "Add Python to PATH" was checked during installation)
+- **Microsoft Visual C++ Redistributable** (Required for native ChromaDB/Rust bindings on Windows)
+
+---
+
+## Installation & Setup
+
+Follow these steps to set up your local development environment:
+
+### 1. Clone the Repository
+```bash
+git clone [https://github.com/pandey-abhilash/llm_rag_playground.git](https://github.com/pandey-abhilash/llm_rag_playground.git)
+cd llm_rag_playground
+
+ 2. Set Up a Virtual Environment
+Create and activate an isolated virtual environment to prevent package version conflicts:
+
+Bash
+# Create the environment
+python -m venv venv
+
+# Activate it on Windows
+venv\Scripts\activate
+
+
+3. Install Dependencies
+Install all required external packages using the provided requirements file:
+
+Bash
+pip install -r requirements.txt
+
+
+Project Structure
+Plaintext
+llm_rag_playground/
+│
+├── db/                       # Local directory where ChromaDB stores the vector data (Git ignored)
+├── docs/                     # Put your source text (.txt) files here to ingest (Git ignored)
+│
+├── ingestion_pipeline.py     # Main Python script loading, splitting, and storing data
+├── .env                      # Local secret environment variables (Git ignored)
+├── .gitignore                # Tells Git which local files/folders to hide from Github
+├── README.md                 # This file
+└── requirements.txt          # List of all external Python dependencies
+
+
+(On your very first run, the script will automatically take a brief moment to download the 90MB embedding model from Hugging Face to a local cache folder).
