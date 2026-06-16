@@ -1,0 +1,32 @@
+# === Environment Variables & Secrets ===
+.env
+.env.local
+.env.*.local
+
+# === Databases & Local Stores ===
+# Restricts your Chroma DB folder and any other local db files
+db/
+*.db
+*.sqlite3
+
+# === Python Virtual Environments ===
+# Restricts your local venv packages from being tracked
+venv/
+.venv/
+env/
+ENV/
+
+# === Python Cache & System Files ===
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# === IDEs and Editors ===
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
